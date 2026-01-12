@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Layout, Menu, theme } from 'antd';
-import { 
+import {
   BarChartOutlined,     // แดชบอร์ด
   UserOutlined,         // ใบสมัครชาวสวน
   CarOutlined,          // สินค้าเข้าโรงงาน
@@ -23,58 +23,57 @@ const MainLayout = ({ children }) => {
 
   // กำหนดรายการเมนูตามรูปภาพที่ส่งมา
   const items = [
-    { key: '1', icon: <BarChartOutlined/>, label: 'แดชบอร์ด' },
-    { key: '2', icon: <UserOutlined/>, label: 'ใบสมัครชาวสวน' },
-    { key: '3', icon: <CarOutlined/>, label: 'สินค้าเข้าโรงงาน' },
-    { key: '4', icon: <ExperimentOutlined/>, label: 'ล็อตการผลิต' },
-    { key: '7', icon: <SendOutlined />, label: 'รายการส่งน้ำมันปาล์ม' },
-    { key: '8', icon: <SettingOutlined />, label: 'ตั้งค่า' },
-    { key: '9', icon: <EnvironmentOutlined />, label: 'โรงงาน' },
+    { key: '1', icon: <BarChartOutlined />, label: 'แดชบอร์ด' },
+    { key: '2', icon: <UserOutlined />, label: 'ใบสมัครชาวสวน' },
+    { key: '3', icon: <CarOutlined />, label: 'สินค้าเข้าโรงงาน' },
+    { key: '4', icon: <ExperimentOutlined />, label: 'ล็อตการผลิต' },
+    { key: '5', icon: <SendOutlined />, label: 'รายการส่งน้ำมันปาล์ม' },
+    { key: '6', icon: <SettingOutlined />, label: 'ตั้งค่า' },
+    { key: '7', icon: <EnvironmentOutlined />, label: 'โรงงาน' },
   ];
 
   return (
     <Layout style={{ minHeight: '100vh' }}>
-      
+
       {/* เปลี่ยน theme เป็น light และปรับ style ให้เหมือนรูป */}
-      <Sider 
-        collapsible 
-        collapsed={collapsed} 
-        onCollapse={(value) => setCollapsed(value)} 
-        width={260} 
+      <Sider
+        collapsible
+        collapsed={collapsed}
+        onCollapse={(value) => setCollapsed(value)}
+        width={260}
         theme="light"
-        style={{ 
-            borderRight: '1px solid #f0f0f0',
-            position: 'fixed', // ทำให้ Sidebar อยู่กับที่เวลาเลื่อนหน้าจอ
-            height: '100vh',
-            left: 0,
-            top: 0,
-            zIndex: 100
+        style={{
+          borderRight: '1px solid #f0f0f0',
+          position: 'fixed', // ทำให้ Sidebar อยู่กับที่เวลาเลื่อนหน้าจอ
+          height: '100vh',
+          left: 0,
+          top: 0,
+          zIndex: 100
         }}
       >
         {/* ส่วน Logo ด้านบน */}
-        <div style={{ 
-            height: 100, 
-            display: 'flex', 
-            justifyContent: 'center', 
-            alignItems: 'center',
-            flexDirection: 'column',
-            margin: '16px 0'
+        <div style={{
+          height: 100, // อาจจะปรับเพิ่มความสูงตรงนี้ได้ถ้าโลโก้ใหญ่
+          display: 'flex',
+          justifyContent: 'center',
+          alignItems: 'center',
+          flexDirection: 'column',
+          margin: '16px 0'
         }}>
-           {/* ถ้ามีไฟล์รูป Logo ให้ใช้ Tag <img> ตรงนี้แทนครับ */}
-           {/* <img src="/logo.png" alt="Logo" style={{ width: '80%' }} /> */}
-           
-           {/* อันนี้ทำ Logo จำลองด้วย Text ให้ดูไปก่อนครับ */}
-           <div style={{ fontSize: '32px', color: '#1B4D3E', fontWeight: 'bold' }}>
-             TRAZTRU
-           </div>
+          {/* ใส่โค้ดนี้แทนตัวหนังสือครับ */}
+          <img
+            src="/traztru.png"
+            alt="TrazTru Logo"
+            style={{ width: '80%', maxWidth: '150px', height: 'auto' }}
+          />
         </div>
 
-        <Menu 
-            theme="light" 
-            defaultSelectedKeys={['1']} 
-            mode="inline" 
-            items={items}
-            style={{ borderRight: 0 }}
+        <Menu
+          theme="light"
+          defaultSelectedKeys={['1']}
+          mode="inline"
+          items={items}
+          style={{ borderRight: 0 }}
         />
       </Sider>
 
